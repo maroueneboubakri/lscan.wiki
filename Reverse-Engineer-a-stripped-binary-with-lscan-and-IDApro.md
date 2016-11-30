@@ -53,7 +53,7 @@ amd64/sig/libpthread-2.23.sig 19/258 (7.36%)
 From the above result you can conclude that libcrypto-1.0.2h is the most probable library statically linked to the binary.
 Once the libraries are identified you should import the appropriate signature files to IDA sig folder.
 
-`# cp i386/sig/libcrypto-1.0.2h.sig ../ida66/sig`
+`# cp amd64/sig/libcrypto-1.0.2h.sig ../ida66/sig`
 
 Finally apply the signatures:
 Shift + F5 or from the menu go to View &gt; Open subviews &gt; Signatures
