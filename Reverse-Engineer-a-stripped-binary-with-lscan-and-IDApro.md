@@ -7,10 +7,12 @@ To better show you the capabilities of the tool I will try to work on a stripped
 Binary link:
 [http://static.pwnerrank.com/repo/stripped_4b76616b6e0bbf7885e18562c9ce12f4e92dc50e.zip](http://static.pwnerrank.com/repo/stripped_4b76616b6e0bbf7885e18562c9ce12f4e92dc50e.zip)
 
-`# wget http://static.pwnerrank.com/repo/stripped_4b76616b6e0bbf7885e18562c9ce12f4e92dc50e.zip`
-`# unzip stripped_4b76616b6e0bbf7885e18562c9ce12f4e92dc50e.zip`
-`# file stripped`
-`stripped: ELF 64-bit LSB executable, x86-64, version 1 (GNU/Linux), statically linked, for GNU/Linux 2.6.32, BuildID[sha1]=adbd10ce72c6f96ed8a77c2a666abbf4a0ffa56f, stripped`
+```
+# wget http://static.pwnerrank.com/repo/stripped_4b76616b6e0bbf7885e18562c9ce12f4e92dc50e.zip
+# unzip stripped_4b76616b6e0bbf7885e18562c9ce12f4e92dc50e.zip
+# file stripped
+stripped: ELF 64-bit LSB executable, x86-64, version 1 (GNU/Linux), statically linked, for GNU/Linux 2.6.32, BuildID[sha1]=adbd10ce72c6f96ed8a77c2a666abbf4a0ffa56f, stripped
+```
 
 The first step as usal is importing the binary to IDApro.
 
@@ -31,20 +33,22 @@ Then, preferably, you can download lscan by cloning the Git repository:
 Now let's scan the binary against all the signature database:
 
 
-`# python lscan.py -S amd64/sig -f stripped`
-`No symbol table found bin binary`
-`amd64/sig/libm-2.13.sig 6/445 (1.35%)`
-`amd64/sig/libpthread-2.13.sig 18/319 (5.64%)`
-`amd64/sig/libc-2.23.sig 447/2869 (15.58%)`
-`amd64/sig/libc-2.22.sig 420/2859 (14.69%)`
-`amd64/sig/libssl-1.0.2h.sig 0/665 (0.00%)`
-`amd64/sig/libm-2.23.sig 5/600 (0.83%)`
-`amd64/sig/libc-2.13.sig 133/3369 (3.95%)`
-`amd64/sig/libm-2.22.sig 5/582 (0.86%)`
-`amd64/sig/libpthread-2.22.sig 18/262 (6.87%)`
-`amd64/sig/libcrypto-1.0.2h.sig 3375/5057 (66.74%)`
-`amd64/sig/libpcre-8.38.sig 1/150 (0.67%)`
-`amd64/sig/libpthread-2.23.sig 19/258 (7.36%)`
+```
+# python lscan.py -S amd64/sig -f stripped
+No symbol table found bin binary
+amd64/sig/libm-2.13.sig 6/445 (1.35%)
+amd64/sig/libpthread-2.13.sig 18/319 (5.64%)
+amd64/sig/libc-2.23.sig 447/2869 (15.58%)
+amd64/sig/libc-2.22.sig 420/2859 (14.69%)
+amd64/sig/libssl-1.0.2h.sig 0/665 (0.00%)
+amd64/sig/libm-2.23.sig 5/600 (0.83%)
+amd64/sig/libc-2.13.sig 133/3369 (3.95%)
+amd64/sig/libm-2.22.sig 5/582 (0.86%)
+amd64/sig/libpthread-2.22.sig 18/262 (6.87%)
+amd64/sig/libcrypto-1.0.2h.sig 3375/5057 (66.74%)
+amd64/sig/libpcre-8.38.sig 1/150 (0.67%)
+amd64/sig/libpthread-2.23.sig 19/258 (7.36%)
+```
 
 From the above result you can conclude that libcrypto-1.0.2h is the most probable library statically linked to the binary.
 Once the libraries are identified you should import the appropriate signature files to IDA sig folder.
